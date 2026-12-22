@@ -1,0 +1,26 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index df8094e..f8f05ef 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -30,9 +30,19 @@ default = ["cli"]
+ yaml = ["dep:serde_yaml"]
+ 
+ [profile.release]
+-lto = "thin"
+-panic = "abort"
++lto = false
++codegen-units = 16
+ 
++# --- z/OS cross-compilation (zopen tokeiport) ---
++[patch.crates-io]
++libc = { path = "/home/Harithamma-D/rust_overlays/libc-zos" }
++encoding_rs = { path = "/home/Harithamma-D/rust_overlays/encoding-rs-zos" }
++term_size = { path = "/home/Harithamma-D/rust_overlays/term-size-zos" }
++terminal_size = { path = "/home/Harithamma-D/rust_overlays/terminal-size-zos" }
++pest = { path = "/home/Harithamma-D/rust_overlays/pest-zos" }
++pest_meta = { path = "/home/Harithamma-D/rust_overlays/pest-meta-zos" }
++ignore = { path = "/home/Harithamma-D/rust_overlays/ignore-zos" }
++memmap2 = { path = "/home/Harithamma-D/rust_overlays/memmap2-zos" }
+ [[bin]]
+ name = "tokei"
+ required-features = ["cli"]
